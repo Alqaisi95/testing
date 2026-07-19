@@ -1,98 +1,74 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-    <title>حاسبة النسبة المئوية</title>
-    <style>
-        body {
-            background-color: #f2f2f2;
-            font-family: Arial, sans-serif;
-        }
-
-        .container {
-            width: 400px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            text-align: center;
-            color: #333;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 10px;
-            color: #555;
-        }
-
-        input[type="text"] {
-            width: calc(100% - 20px);
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-        }
-
-        button {
-            width: 49%;
-            padding: 10px;
-            margin-top: 10px;
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            border-radius: 3px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: #45a049;
-        }
-
-        #result {
-            font-weight: bold;
-            text-align: center;
-            color: #333;
-            margin-top: 10px;
-        }
-
-        .calculate-text {
-            font-size: 24px;
-            color: #ff7f00; /* تغيير لون الكلمة */
-            text-align: center;
-        }
-    </style>
-    <script>
-        function calculate() {
-            var amount = parseFloat(document.getElementById("amount").value);
-            var result = amount + (amount * 0.15);
-            document.getElementById("result").innerHTML = result.toLocaleString('en-US');
-        }
-
-        function copyResult() {
-          var result = document.getElementById("result").innerHTML;
-          navigator.clipboard.writeText(result).then(function() {
-              var copyNotification = document.getElementById("copy-notification");
-              copyNotification.innerHTML = "تم النسخ!";
-              setTimeout(function() {
-                  copyNotification.innerHTML = "";
-              }, 1500);
-          });
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل هوندا | بيانات المركبات</title>
+  <style>
+    :root { --ink:#14213d; --muted:#64748b; --line:#e6eaf0; --navy:#102a43; --blue:#1677ff; --soft:#f4f8fc; --orange:#ff9d26; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family:Tahoma, Arial, sans-serif; background:linear-gradient(180deg,#f3f7fb 0 430px,#fff 430px); }
+    .shell { width:min(1160px,calc(100% - 40px)); margin:auto; }
+    header { height:86px; display:flex; direction:ltr; align-items:center; justify-content:space-between; }
+    .brand { direction:rtl; display:flex; gap:12px; align-items:center; font-size:18px; font-weight:800; }
+    .brand-mark { width:38px; height:38px; display:grid; place-items:center; color:white; font-size:23px; border-radius:12px 12px 12px 2px; background:var(--blue); box-shadow:0 8px 18px #1677ff44; }
+    .api-state { direction:rtl; color:#4b6075; font-size:13px; display:flex; align-items:center; gap:8px; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#24b36b; box-shadow:0 0 0 4px #d9f6e7; }
+    .hero { position:relative; overflow:hidden; min-height:266px; padding:39px 50px; border-radius:25px; color:white; background:linear-gradient(122deg,#09203d,#154775); box-shadow:0 20px 38px #183b5c26; }
+    .hero::before { content:""; position:absolute; width:350px; height:350px; left:-85px; bottom:-210px; border:45px solid #60a7e066; border-radius:50%; }
+    .hero::after { content:""; position:absolute; width:190px; height:190px; left:95px; top:-92px; border:30px solid #6eb1e04a; border-radius:50%; }
+    .eyebrow { position:relative; z-index:1; margin:0 0 12px; color:#b8d7f5; font-size:13px; font-weight:bold; }
+    h1 { position:relative; z-index:1; margin:0; font-size:34px; letter-spacing:-.6px; }
+    .hero p { position:relative; z-index:1; margin:13px 0 0; color:#d9eafa; max-width:570px; line-height:1.85; font-size:15px; }
+    .content { margin-top:-39px; position:relative; z-index:2; padding-bottom:45px; }
+    .toolbar { margin:0 26px; padding:15px 18px; display:flex; direction:rtl; align-items:center; justify-content:space-between; gap:16px; border-radius:15px; background:#fff; box-shadow:0 8px 25px #173b5e1c; }
+    .search { position:relative; width:330px; max-width:100%; }
+    .search input { width:100%; height:42px; border:1px solid var(--line); border-radius:10px; outline:none; padding:0 40px 0 12px; color:var(--ink); font:inherit; transition:.2s; }
+    .search input:focus { border-color:var(--blue); box-shadow:0 0 0 3px #1677ff1c; }
+    .search span { position:absolute; top:10px; right:13px; color:#8291a4; font-size:18px; }
+    .count { color:var(--muted); font-size:14px; } .count b { color:var(--blue); }
+    .panel { margin-top:22px; background:#fff; border:1px solid #eef1f5; border-radius:19px; overflow:hidden; box-shadow:0 10px 30px #173b5e0b; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; padding:22px 27px 17px; border-bottom:1px solid var(--line); }
+    .panel h2 { margin:0; font-size:18px; } .source { direction:ltr; font-size:12px; color:#8291a4; }
+    .table-wrap { overflow-x:auto; } table { width:100%; border-collapse:collapse; text-align:right; min-width:630px; }
+    th { padding:15px 27px; background:#f9fbfd; color:#718197; font-size:12px; font-weight:bold; } td { padding:17px 27px; font-size:14px; border-top:1px solid var(--line); }
+    tr:hover td { background:#fbfdff; } .number { direction:ltr; text-align:left; color:#7b8da3; font-family:Arial,sans-serif; font-size:13px; }
+    .badge { display:inline-flex; color:#1d69bf; background:#eaf4ff; padding:5px 10px; border-radius:99px; font-size:12px; font-weight:bold; }
+    .empty { padding:55px 25px; text-align:center; color:var(--muted); } .empty strong { display:block; color:var(--ink); margin-bottom:8px; }
+    .error { margin:22px 26px 0; padding:14px 16px; color:#9d3d24; background:#fff3ef; border:1px solid #ffd9cc; border-radius:11px; font-size:14px; }
+    .hidden { display:none; }
+    .loading { display:flex; align-items:center; justify-content:center; gap:10px; padding:57px; color:var(--muted); } .spinner { width:18px; height:18px; border:2px solid #dce8f5; border-top-color:var(--blue); border-radius:50%; animation:spin .7s linear infinite; }
+    footer { color:#8795a8; font-size:12px; text-align:center; padding:10px 0 35px; } @keyframes spin { to { transform:rotate(360deg); } }
+    @media (max-width:600px) { .shell{width:min(100% - 24px,1160px)} header{height:70px}.hero{padding:31px 25px;min-height:245px} h1{font-size:28px}.toolbar{margin:0 12px;align-items:stretch;flex-direction:column}.search{width:100%}.panel-head{padding:19px}.source{display:none} th,td{padding:14px 18px} }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>حاسبة النسبة المئوية</h1>
-        <label for="amount">المبلغ:</label>
-        <input type="text" id="amount" name="amount">
-        <button onclick="calculate()">حساب</button>
-        <button onclick="copyResult()">نسخ النتيجة</button>
-        <br><br>
-        <label for="result">النتيجة:</label>
-        <span id="result"></span>
-        <div id="copy-notification" style="text-align:center; color:#4CAF50; font-weight:bold;"></div>
-    </div>
+  <main class="shell">
+    <header><div class="brand"><div class="brand-mark">⌁</div><span>مستكشف المركبات</span></div><div class="api-state"><i class="dot"></i> بيانات مباشرة من NHTSA</div></header>
+    <section class="hero"><p class="eyebrow">دليل الشركات المصنّعة</p><h1>طرازات هوندا، في مكان واحد.</h1><p>استعرض بيانات علامات هوندا التجارية المسجلة في قاعدة بيانات المركبات الأمريكية، مع بحث سريع داخل النتائج.</p></section>
+    <section class="content">
+      <div class="toolbar"><div class="count">إجمالي النتائج: <b id="count">—</b></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث باسم العلامة التجارية..." autocomplete="off"></label></div>
+      <div id="error" class="error hidden"></div>
+      <div class="panel"><div class="panel-head"><h2>العلامات التجارية المسجلة</h2><span class="source">vPIC / NHTSA</span></div><div class="table-wrap"><table><thead><tr><th>العلامة التجارية</th><th>النوع</th><th class="number">Make ID</th></tr></thead><tbody id="results"><tr><td colspan="3"><div class="loading"><i class="spinner"></i> جارِ تحميل البيانات...</div></td></tr></tbody></table></div></div>
+    </section>
+    <footer>تعرض هذه الواجهة بيانات عامة مقدمة من قاعدة vPIC التابعة للإدارة الوطنية للسلامة المرورية على الطرق السريعة.</footer>
+  </main>
+  <script>
+    const endpoint = 'https://vpic.nhtsa.dot.gov/api/vehicles/GetMakeForManufacturer/honda?format=json';
+    const results = document.getElementById('results'), count = document.getElementById('count'), search = document.getElementById('search'), error = document.getElementById('error');
+    let makes = [];
+    function render(items) {
+      count.textContent = `${items.length} علامة`;
+      if (!items.length) { results.innerHTML = '<tr><td colspan="3"><div class="empty"><strong>لا توجد نتائج مطابقة</strong>جرّب البحث بكلمة مختلفة.</div></td></tr>'; return; }
+      results.innerHTML = items.map(item => `<tr><td><strong>${escapeHtml(item.Make_Name || '—')}</strong></td><td><span class="badge">${escapeHtml(item.VehicleTypeName || 'مركبة')}</span></td><td class="number">${escapeHtml(String(item.Make_ID || '—'))}</td></tr>`).join('');
+    }
+    function escapeHtml(value) { const div = document.createElement('div'); div.textContent = value; return div.innerHTML; }
+    async function loadMakes() {
+      try { const response = await fetch(endpoint); if (!response.ok) throw new Error('تعذر الاتصال بالخدمة'); const data = await response.json(); makes = data.Results || []; render(makes); }
+      catch (err) { results.innerHTML = '<tr><td colspan="3"><div class="empty"><strong>تعذر تحميل البيانات</strong>يرجى التحقق من الاتصال بالإنترنت ثم إعادة المحاولة.</div></td></tr>'; error.textContent = 'ملاحظة: لم نتمكن من الوصول إلى واجهة بيانات NHTSA حالياً.'; error.classList.remove('hidden'); count.textContent = 'غير متاح'; }
+    }
+    search.addEventListener('input', () => { const query = search.value.trim().toLocaleLowerCase(); render(makes.filter(item => `${item.Make_Name} ${item.VehicleTypeName}`.toLocaleLowerCase().includes(query))); });
+    loadMakes();
+  </script>
 </body>
 </html>
